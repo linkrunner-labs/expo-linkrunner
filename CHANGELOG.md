@@ -5,11 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [4.4.0] - 2026-12-02
+## [4.4.0] - 2026-12-10
 
 ### Changed
 
-- `rn-linkrunner` peer dependency raised to `^4.4.0`, which bundles Android SDK 5.4.0. Adds `setPreinstallAttribution(partner, campaign, siteId)` for OEM preloads: `partner` is required, `campaign` and `siteId` are optional (call it before `init`; it does nothing on iOS). On Android the SDK also reads OEM preload markers on its own during init; a plain value in a preload file is read as the partner, matching the format of existing `pre_install` files. Run a native rebuild (`npx expo prebuild --clean` or an EAS build) after upgrading.
+- `rn-linkrunner` peer dependency raised to `^4.4.0`, which bundles Android SDK 5.4.0 (iOS stays on the bundled SDK 5.3.2). Adds `setPreinstallAttribution(partner, campaign, siteId)` for OEM preloads: `partner` is required, `campaign` and `siteId` are optional (call it before `init`; it does nothing on iOS). On Android the SDK also reads OEM preload markers on its own during init; a plain value in a preload file is read as the partner, matching the format of existing `pre_install` files. Run a native rebuild (`npx expo prebuild --clean` or an EAS build) after upgrading.
+
+## [4.3.2] - 2026-12-10
+
+### Fixed
+
+- `rn-linkrunner` peer dependency raised to `^4.3.2`, which bundles iOS SDK 5.3.2. That fixes the App Store Connect rejection ITMS-91064 ("NSPrivacyTracking must be true if NSPrivacyTrackingDomains isn't empty") seen on builds with 5.3.1. The SDK's privacy manifest now sets `NSPrivacyTracking` to `false` with no tracking domains. Collected data types are unchanged, and the IDFA is still read only after ATT is authorised. No API changes. `rn-linkrunner` 4.3.2 also bundles the iOS SDK inside the package, so iOS builds no longer need CocoaPods trunk (read-only since 2 December 2026). No app config changes needed. Run a native rebuild (`npx expo prebuild --clean` or an EAS build) after upgrading.
 
 ## [4.3.1] - 2026-11-24
 
