@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- `rn-linkrunner` peer dependency raised to `^4.3.2`, which bundles iOS SDK 5.3.2. That fixes the App Store Connect rejection ITMS-91064 ("NSPrivacyTracking must be true if NSPrivacyTrackingDomains isn't empty") seen on builds with 5.3.1. The SDK's privacy manifest now sets `NSPrivacyTracking` to `false` with no tracking domains. Collected data types are unchanged, and the IDFA is still read only after ATT is authorised. No API changes. Run a native rebuild (`npx expo prebuild --clean` or an EAS build) after upgrading.
+- `rn-linkrunner` peer dependency raised to `^4.3.2`, which bundles iOS SDK 5.3.2. That fixes the App Store Connect rejection ITMS-91064 ("NSPrivacyTracking must be true if NSPrivacyTrackingDomains isn't empty") seen on builds with 5.3.1. The SDK's privacy manifest now sets `NSPrivacyTracking` to `false` with no tracking domains. Collected data types are unchanged, and the IDFA is still read only after ATT is authorised. No API changes. `rn-linkrunner` 4.3.2 also bundles the iOS SDK inside the package, so iOS builds no longer need CocoaPods trunk (read-only since 2 December 2026). No app config changes needed. Run a native rebuild (`npx expo prebuild --clean` or an EAS build) after upgrading.
 
 ## [4.3.1] - 2026-11-24
 
