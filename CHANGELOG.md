@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.4.0] - 2026-12-15
+
+### Changed
+
+- `rn-linkrunner` peer dependency raised to `^4.4.0`, which uses Android SDK 5.4.0 and iOS SDK 5.3.3. The Android SDK is much smaller (about 397 KB instead of 1,179 KB in an app with no other libraries) and no longer pulls in AndroidX, Retrofit, OkHttp, Gson or WorkManager. If your app uses any of these without declaring them itself, add them to your `build.gradle`. No API changes. Run a native rebuild (`npx expo prebuild --clean` or an EAS build) after upgrading.
+
 ## [4.3.3] - 2026-12-14
 
 ### Fixed
