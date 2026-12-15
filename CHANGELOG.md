@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [4.4.0] - 2026-12-02
+## [4.7.0] - 2026-12-15
 
 - `rn-linkrunner` peer dependency raised to `^4.4.0`, which bundles Android SDK 5.4.0. Adds `setPreinstallAttribution(campaign, partner, siteId)` for OEM preload campaigns (call it before `init`; it does nothing on iOS). On Android the SDK also reads OEM preload markers on its own during init. Run a native rebuild (`npx expo prebuild --clean` or an EAS build) after upgrading.
 
