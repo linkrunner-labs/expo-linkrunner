@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.6.0] - 2026-12-15
+
+### Changed
+
+- `rn-linkrunner` peer raised to `^4.6.0`, which uses Android SDK 5.6.0 and iOS SDK 5.5.0. `device_data` now carries build facts (debuggable flag, installer, emulator, App Store environment) so Linkrunner can tell a local or test build from a store install. No API changes. Run a native rebuild after upgrading.
+
 ## [4.5.0] - 2026-12-15
 
 ### Changed
