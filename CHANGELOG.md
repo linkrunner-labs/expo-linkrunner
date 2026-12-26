@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.4.0] - 2026-12-23
+
+### Changed
+
+- `rn-linkrunner` peer dependency raised to `^4.4.0`, which uses Android SDK 5.4.0 and iOS SDK 5.4.0. `init` is sent once per app open and no longer from pushes or background jobs, so app opens, active users and retention will be lower for apps that receive many pushes. Every request also sends the project token and install id as headers. `setPushToken` skips a push token the server already has. `setUserData` and `setAdditionalData` skip unchanged data for 24 hours. Events that are already waiting are sent together, up to 50 in one request. Failed requests are tried again after a random wait instead of all at once, and events and payments carry the time they happened. Calls made before `init` are sent after it instead of being dropped. No API changes. Run a native rebuild (`npx expo prebuild --clean` or an EAS build) after upgrading.
+
 ## [4.3.3] - 2026-12-14
 
 ### Fixed
